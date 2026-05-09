@@ -1,7 +1,11 @@
 const express = require("express");
+const cors = require("cors");
 const os = require("os");
 
 const app = express();
+
+app.use(cors())
+
 
 app.get("/hello", (req, res) => {
   const username = os.hostname();
@@ -18,4 +22,6 @@ app.post("/shutdown", (req, res) => {
   return res.status(204).send();
 })
 
-app.listen(16967);
+app.listen(16967, "0.0.0.0", () => {
+  console.log("Server listening");
+});
